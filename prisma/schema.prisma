@@ -1,0 +1,37 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DB_URL")
+}
+
+model Meal {
+    id         Int         @id @default(autoincrement())
+    publicId   String      @unique @default(uuid())
+    price      Float
+    mealName   String      @unique
+    createdAt  DateTime    @default(now())
+    updatedAt  DateTime    @updatedAt
+    orderMeals OrderMeal[]
+}
+
+model OrderMeal {
+    id        Int      @id @default(autoincrement())
+    amount    Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    meal      Meal     @relation(fields: [mealId], references: [id])
+    mealId    Int
+    order     Order    @relation(fields: [orderId], references: [id])
+    orderId   Int
+}
+
+model Order {
+    id         Int         @id @default(autoincrement())
+    total      Float
+    createdAt  DateTime    @default(now())
+    updatedAt  DateTime    @updatedAt
+    orderMeals OrderMeal[]
+}
