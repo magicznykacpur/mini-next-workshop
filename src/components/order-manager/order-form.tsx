@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Meal } from "@prisma/client";
+import { MenuItem } from "@prisma/client";
 import { X } from "lucide-react";
 import { ChangeEvent } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
@@ -21,17 +21,17 @@ import { createManyOrderMeals } from "@/services/order-meal.service";
 
 const schema = z.object({
   orderMeals: z.array(
-    z.object({ mealId: z.string().min(1), amount: z.number().min(1) })
+    z.object({ menuItemId: z.string().min(1), amount: z.number().min(1) })
   ),
 });
 
 type OrderFormType = z.infer<typeof schema>;
 
 type OrderFormProps = {
-  menuItems: Meal[];
+  menuItems: MenuItem[];
 };
 
-const emptyMeal = { mealId: "", amount: 1 };
+const emptyMeal = { menuItemId: "", amount: 1 };
 
 const OrderForm = ({ menuItems }: OrderFormProps) => {
   const form = useForm<OrderFormType>({
@@ -51,13 +51,13 @@ const OrderForm = ({ menuItems }: OrderFormProps) => {
   const onSubmit = async (values: OrderFormType) => {
     const orderMeals = values.orderMeals.map((orderMeal) => ({
       ...orderMeal,
-      mealId: Number(orderMeal.mealId),
+      menuItemId: Number(orderMeal.menuItemId),
     }));
 
     const total = orderMeals.reduce(
       (acc, curr) =>
         acc +
-        menuItems.find((item) => item.id === Number(curr.mealId))!.price *
+        menuItems.find((item) => item.id === Number(curr.menuItemId))!.price *
           curr.amount,
       0
     );
@@ -75,7 +75,7 @@ const OrderForm = ({ menuItems }: OrderFormProps) => {
         {fields.map((orderMeal, index) => (
           <div key={orderMeal.id} className="flex items-center gap-4 mb-4 mt-2">
             <FormField
-              name={`orderMeals.${index}.mealId`}
+              name={`orderMeals.${index}.menuItemId`}
               control={form.control}
               render={({ field }) => (
                 <Select onValueChange={field.onChange}>

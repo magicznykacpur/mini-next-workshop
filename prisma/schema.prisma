@@ -7,7 +7,7 @@ datasource db {
     url      = env("DB_URL")
 }
 
-model Meal {
+model MenuItem {
     id         Int         @id @default(autoincrement())
     publicId   String      @unique @default(uuid())
     price      Float
@@ -18,14 +18,14 @@ model Meal {
 }
 
 model OrderMeal {
-    id        Int      @id @default(autoincrement())
-    amount    Int
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-    meal      Meal     @relation(fields: [mealId], references: [id])
-    mealId    Int
-    order     Order    @relation(fields: [orderId], references: [id])
-    orderId   Int
+    id         Int      @id @default(autoincrement())
+    amount     Int
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+    menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+    menuItemId Int
+    order      Order    @relation(fields: [orderId], references: [id])
+    orderId    Int
 }
 
 model Order {

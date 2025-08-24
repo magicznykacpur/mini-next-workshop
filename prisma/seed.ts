@@ -1,7 +1,10 @@
 import { prisma } from "../src/services/prisma.service";
-import { Meal } from "@prisma/client";
+import { MenuItem } from "@prisma/client";
 
-const meals: Omit<Meal, "id" | "publicId" | "createdAt" | "updatedAt">[] = [
+const menuItems: Omit<
+  MenuItem,
+  "id" | "publicId" | "createdAt" | "updatedAt"
+>[] = [
   {
     mealName: "Schabowe",
     price: 21.37,
@@ -22,7 +25,7 @@ const meals: Omit<Meal, "id" | "publicId" | "createdAt" | "updatedAt">[] = [
 ];
 
 const main = async () => {
-  await prisma.meal.createMany({ data: meals });
+  await prisma.menuItem.createMany({ data: menuItems });
 };
 
 main()

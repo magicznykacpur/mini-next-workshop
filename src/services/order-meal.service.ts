@@ -1,7 +1,12 @@
 "use server";
 
-import { OrderMeal } from "@prisma/client";
+import { OrderMeal, Prisma } from "@prisma/client";
 import { prisma } from "./prisma.service";
+import { revalidatePath } from "next/cache";
+
+export type OrderMealWithMenuItem = Prisma.OrderMealGetPayload<{
+  include: { menuItem: true };
+}>;
 
 export const createManyOrderMeals = async (
   orderId: number,
@@ -16,4 +21,6 @@ export const createManyOrderMeals = async (
   }));
 
   await prisma.orderMeal.createMany({ data: orderMeals });
+
+  revalidatePath("/");
 };
