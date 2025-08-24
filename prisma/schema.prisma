@@ -30,6 +30,7 @@ model OrderMeal {
 
 model Order {
     id         Int         @id @default(autoincrement())
+    publicId   String      @default(uuid())
     total      Float
     createdAt  DateTime    @default(now())
     updatedAt  DateTime    @updatedAt

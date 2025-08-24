@@ -25,6 +25,7 @@ CREATE TABLE "public"."OrderMeal" (
 -- CreateTable
 CREATE TABLE "public"."Order" (
     "id" SERIAL NOT NULL,
+    "publicId" TEXT NOT NULL,
     "total" DOUBLE PRECISION NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
