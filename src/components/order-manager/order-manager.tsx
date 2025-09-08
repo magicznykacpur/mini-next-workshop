@@ -16,7 +16,7 @@ const OrderManager = async () => {
       <DialogTrigger asChild>
         <Button>Create order</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={false} aria-describedby={undefined}>
         <DialogTitle>New order</DialogTitle>
         <OrderForm menuItems={menuItems} />
       </DialogContent>
